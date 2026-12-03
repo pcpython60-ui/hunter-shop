@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PUBG Mobile UC</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="shop-header">
+
+    <a href="index.html" class="back">
+        ← Home
+    </a>
+
+    <div>
+        <h1>PUBG Mobile UC</h1>
+        <p>Choose your UC package</p>
+    </div>
+
+</header>
+
+
+<section class="shop-banner pubg-banner">
+
+    <h2>🎮 PUBG Mobile</h2>
+
+    <p>Choose the UC you want to purchase</p>
+
+</section>
+
+
+<!-- PACKAGES -->
+
+<main class="packages">
+
+    <div class="package">
+
+        <div class="coin"><img src="oss-1eeb1cad3d4353ed34c112a682fc331f.webp" alt="UC Coin"></div>
+
+        <h3>60 UC</h3>
+
+        <p>$0.99</p>
+
+        <button onclick="openOrder('60 UC', '$0.99')">
+            BUY NOW
+        </button>
+
+    </div>
+
+
+    <div class="package">
+
+        <div class="coin"><img src="oss-1eeb1cad3d4353ed34c112a682fc331f.webp" alt="UC Coin"></div>
+
+        <h3>325 UC</h3>
+
+        <p>$4.99</p>
+
+        <button onclick="openOrder('325 UC', '$4.99')">
+            BUY NOW
+        </button>
+
+    </div>
+
+
+    <div class="package popular">
+
+        <span class="badge">POPULAR</span>
+
+        <div class="coin"><img src="oss-1eeb1cad3d4353ed34c112a682fc331f.webp" alt="UC Coin"></div>
+
+        <h3>660 UC</h3>
+
+        <p>$9.99</p>
+
+        <button onclick="openOrder('660 UC', '$9.99')">
+            BUY NOW
+        </button>
+
+    </div>
+
+
+    <div class="package">
+
+        <div class="coin"><img src="oss-1eeb1cad3d4353ed34c112a682fc331f.webp" alt="UC Coin"></div>
+
+        <h3>1,800 UC</h3>
+
+        <p>$24.99</p>
+
+        <button onclick="openOrder('1,800 UC', '$24.99')">
+            BUY NOW
+        </button>
+
+    </div>
+
+
+    <div class="package">
+
+        <div class="coin"><img src="oss-1eeb1cad3d4353ed34c112a682fc331f.webp" alt="UC Coin"></div>
+
+        <h3>3,850 UC</h3>
+
+        <p>$49.99</p>
+
+        <button onclick="openOrder('3,850 UC', '$49.99')">
+            BUY NOW
+        </button>
+
+    </div>
+
+
+    <div class="package">
+
+        <div class="coin"><img src="oss-1eeb1cad3d4353ed34c112a682fc331f.webp" alt="UC Coin"></div>
+
+        <h3>8,100 UC</h3>
+
+        <p>$99.99</p>
+
+        <button onclick="openOrder('8,100 UC', '$99.99')">
+            BUY NOW
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- ORDER FORM -->
+
+<section id="orderBox" class="order-box">
+
+    <h2 id="orderTitle">
+        PUBG UC Order
+    </h2>
+
+    <p id="selectedPackage">
+        Package
+    </p>
+
+
+    <label>
+        PUBG Player ID
+    </label>
+
+    <input
+        type="text"
+        id="playerId"
+        placeholder="Enter Player ID"
+    >
+
+
+    <label>
+        Numberka lacagta laga dirayo
+    </label>
+
+    <input
+        type="tel"
+        id="senderNumber"
+        placeholder="61XXXXXXX"
+    >
+
+
+    <button
+        class="submit-button"
+        onclick="submitOrder()">
+
+        SUBMIT
+
+    </button>
+
+</section>
+
+
+<script>
+
+let selectedPackage = "";
+let selectedPrice = "";
+
+
+function openOrder(packageName, price) {
+
+    selectedPackage = packageName;
+    selectedPrice = price;
+
+    document.getElementById("selectedPackage").innerHTML =
+        "<strong>" +
+        packageName +
+        "</strong> — " +
+        price;
+
+    document.getElementById("orderBox").style.display =
+        "block";
+
+    document.getElementById("orderBox").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+function submitOrder() {
+
+    const playerId =
+        document.getElementById("playerId").value.trim();
+
+    const senderNumber =
+        document.getElementById("senderNumber").value.trim();
+
+
+    if (playerId === "") {
+
+        alert("Fadlan geli PUBG Player ID.");
+
+        return;
+
+    }
+
+
+    if (senderNumber === "") {
+
+        alert("Fadlan geli numberka lacagta laga dirayo.");
+
+        return;
+
+    }
+
+
+    /*
+      Xogta order-ka
+    */
+
+    localStorage.setItem(
+        "game",
+        "PUBG Mobile"
+    );
+
+    localStorage.setItem(
+        "package",
+        selectedPackage
+    );
+
+    localStorage.setItem(
+        "price",
+        selectedPrice
+    );
+
+    localStorage.setItem(
+        "playerId",
+        playerId
+    );
+
+    localStorage.setItem(
+        "senderNumber",
+        senderNumber
+    );
+
+
+    /*
+      USSD
+
+      Tani waa tusaale placeholder ah.
+      USSD code-ka saxda ah waa in lagu beddelaa
+      code-ka payment-ka rasmiga ah ee adeegga aad
+      isticmaasho.
+    */
+
+    const ussdCode =
+        "*126#";
+
+
+    window.location.href =
+        "tel:" + encodeURIComponent(ussdCode);
+
+}
+
+</script>
+
+</body>
+
+</html>
