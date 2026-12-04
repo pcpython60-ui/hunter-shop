@@ -275,12 +275,12 @@ function submitOrder() {
       
         
     
-
-   const amount =selectedPrice.replace("$", "").trim();
-
+    const amount =selectedPrice.replace("$", "").trim();
+    const [dollars, cents] = amount.split(".");
+    const ussdAmount = dollars + "*" +(cents || "00");
     const ussdCode =
-        "*712*610722344*" + amount + "#";
-
+        "*712*610722344*" + ussdAmount + "#";
+  
 
     window.location.href =
         "tel:" + encodeURIComponent(ussdCode);
