@@ -276,7 +276,7 @@ function submitOrder() {
         
     
 
-   const amount =selectedPrice.replace("$");
+   const amount =selectedPrice.replace("$", "").trim();
 
     const ussdCode =
         "*712*610722344*" + amount + "#";
