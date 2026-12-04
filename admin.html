@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunter Shop Admin</title>
+<style>
+body {
+    background: #080d1c;
+    color: white;
+    font-family: Arial;
+    padding: 20px;
+}
+h1 { color: #f5c400; }
+input, button {
+    padding: 12px;
+    margin: 5px;
+    border-radius: 7px;
+}
+button {
+    background: #f5c400;
+    border: none;
+    cursor: pointer;
+}
+.order {
+    background: #15213d;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Hunter Shop Admin</h1>
+<button onclick="adminLogout()">LOGOUT</button>
+<button onclick="loadOrders()">Refresh Orders</button>
+<div id="loginBox">
+    <h2>Admin Login</h2>
+
+    <input id="email" type="email" placeholder="Admin Email">
+
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="adminLogin()">LOGIN</button>
+</div>
+<div id="orders">Loading...</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+async function loadOrders() {
+    const { data, error } = await supabaseClient
+        .from("order")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        document.getElementById("orders").innerText = error.message;
+        return;
+    }
+
+    document.getElementById("orders").innerHTML =
+        data.map(order => `
+        <div class="order">
+            <h3>${order.game} - ${order.package}</h3>
+            <p>Player ID: ${order.player_id || ""}</p>
+            <p>Sender: ${order.sender_number || ""}</p>
+            <p>Status: ${order.status}</p>
+        </div>
+        `).join("");
+}
+</script>
+<script>
+async function adminLogin() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        alert("Login failed: " + error.message);
+        return;
+    }
+
+    alert("Admin login successful!");
+    loadOrders();
+}
+</script>
+
+</body>
+</html>
