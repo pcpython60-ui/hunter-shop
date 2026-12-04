@@ -1,5 +1,5 @@
-const SUPABASE_URL = "HALKAN_GELI_PROJECT_URL";
-const SUPABASE_KEY = "HALKAN_GELI_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://yplbqrheferqksrscwkv.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_D2_lp2gjNJkpJFdVN_rDOA_jlS3M4-o";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
