@@ -272,14 +272,18 @@ function submitOrder() {
       isticmaasho.
     */
 
-     const amount =package.price;
+      function submitOrder() {
+        
+    
+
+    const amount =selectedPackage.price;
 
     const ussdCode =
         "*712*610722344*" + amount + "#";
 
 
     window.location.href =
-        "tel:" + encodeURIComponent(ussdCode);
+        "tel:" + encodeURIComponent(ussdCode);}
 
 }
 
